@@ -1,0 +1,84 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    var user = await UserManager.GetUserAsync(User);
+    var role = user?.Role ?? "Patient";
+
+    <aside class="app-sidebar">
+        <a class="sidebar-brand" asp-controller="Home" asp-action="Index" aria-label="MediSynora home">
+            <span class="brand-mark">
+                <img src="/images/logo.png" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+                <span class="material-symbols-rounded">ecg_heart</span>
+            </span>
+            <span>MediSynora</span>
+        </a>
+
+        <div class="sidebar-profile">
+            <span class="material-symbols-rounded">account_circle</span>
+            <div>
+                <strong>@user?.FullName</strong>
+                <small>@role Panel</small>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Portal navigation">
+            @if (role == "Patient")
+            {
+                <span class="sidebar-label">Patient Dashboard</span>
+                <a asp-controller="Patient" asp-action="Dashboard"><span class="material-symbols-rounded">dashboard</span>Overview</a>
+                <a asp-controller="Patient" asp-action="FindDoctors"><span class="material-symbols-rounded">stethoscope</span>Find Doctors</a>
+                <a asp-controller="Patient" asp-action="MyAppointments"><span class="material-symbols-rounded">calendar_month</span>Appointments</a>
+                <a asp-controller="Patient" asp-action="HealthRecords"><span class="material-symbols-rounded">folder_open</span>Health Records</a>
+                <a asp-controller="Patient" asp-action="Reports"><span class="material-symbols-rounded">radiology</span>Reports & X-Ray</a>
+                <a asp-controller="Patient" asp-action="Prescriptions"><span class="material-symbols-rounded">prescriptions</span>Prescriptions</a>
+                <a asp-controller="Patient" asp-action="Invoices"><span class="material-symbols-rounded">receipt_long</span>Invoices</a>
+            }
+            else if (role == "Doctor")
+            {
+                <span class="sidebar-label">Doctor Dashboard</span>
+                <a asp-controller="Doctor" asp-action="Dashboard"><span class="material-symbols-rounded">dashboard</span>Overview</a>
+                <a asp-controller="Doctor" asp-action="Profile"><span class="material-symbols-rounded">account_circle</span>Profile & Availability</a>
+                <a asp-controller="Doctor" asp-action="Appointments"><span class="material-symbols-rounded">calendar_month</span>Appointments</a>
+                <a asp-controller="Doctor" asp-action="MyPatients"><span class="material-symbols-rounded">groups</span>Patients</a>
+                <a asp-controller="Doctor" asp-action="Appointments"><span class="material-symbols-rounded">prescriptions</span>Prescriptions</a>
+            }
+            else if (role == "Admin")
+            {
+                <span class="sidebar-label">Admin Dashboard</span>
+                <a asp-controller="Admin" asp-action="Dashboard"><span class="material-symbols-rounded">dashboard</span>Overview</a>
+                <a asp-controller="Admin" asp-action="ManageDoctors"><span class="material-symbols-rounded">stethoscope</span>Doctors</a>
+                <a asp-controller="Admin" asp-action="ManagePatients"><span class="material-symbols-rounded">groups</span>Patients</a>
+                <a asp-controller="Admin" asp-action="AllAppointments"><span class="material-symbols-rounded">calendar_month</span>Appointments</a>
+                <a asp-controller="Admin" asp-action="Reports"><span class="material-symbols-rounded">radiology</span>Reports</a>
+            }
+
+            <span class="sidebar-label">Portal</span>
+            <a asp-controller="Sitemap" asp-action="Index"><span class="material-symbols-rounded">account_tree</span>Sitemap</a>
+            <a asp-controller="Home" asp-action="Index"><span class="material-symbols-rounded">home</span>Home Page</a>
+        </nav>
+
+        <div class="sidebar-account">
+            <button type="button" class="theme-toggle" aria-label="Toggle color theme">
+                <span class="material-symbols-rounded">dark_mode</span>
+            </button>
+            <form asp-controller="Account" asp-action="Logout" method="post">
+                <button type="submit" class="btn btn-outline-light btn-sm">
+                    <span class="material-symbols-rounded">logout</span>Logout
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <header class="app-topbar">
+        <button class="sidebar-menu-btn" type="button" data-sidebar-toggle aria-label="Open dashboard menu">
+            <span class="material-symbols-rounded">menu</span>
+        </button>
+        <div>
+            <strong>@ViewData["Title"]</strong>
+            <span>@role Portal</span>
+        </div>
+    </header>
+}

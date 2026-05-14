@@ -1,0 +1,32 @@
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Build output
+bin/
+obj/
+Debug/
+Release/
+x64/
+x86/
+
+## ASP.NET / local runtime
+appsettings.*.local.json
+wwwroot/uploads/
+logs/
+
+## OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+## NuGet
+*.nupkg
+packages/
+
+## Rider / VS Code
+.idea/
+.vscode/

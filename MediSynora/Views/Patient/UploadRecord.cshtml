@@ -1,0 +1,22 @@
+﻿@model MediSynora.Models.HealthRecord
+@{
+    ViewData["Title"] = "Upload Record";
+}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="glass p-4">
+            <h4 style="font-weight:700;margin-bottom:20px;"><i class="fas fa-cloud-upload-alt me-2" style="color:var(--em);"></i>Upload Health Record</h4>
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger py-2" style="font-size:13px;background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3);color:#FCA5A5;">@Html.ValidationSummary(false)</div>
+            }
+            <form asp-action="UploadRecord" asp-controller="Patient" method="post" enctype="multipart/form-data">
+                <div class="mb-3"><label class="form-label">Record Type</label><select name="FileType" class="form-select"><option>Lab Report</option><option>Imaging</option><option>Prescription</option><option>Diagnostic</option><option>Other</option></select></div>
+                <div class="mb-3"><label class="form-label">File Name</label><input type="text" name="FileName" class="form-control" placeholder="Enter file name" required></div>
+                <div class="mb-3"><label class="form-label">Select File</label><input type="file" name="file" class="form-control" accept=".pdf,.jpg,.png,.jpeg" required></div>
+                <div class="mb-4"><label class="form-label">Notes (Optional)</label><textarea name="Notes" class="form-control" rows="2" placeholder="Any additional notes..."></textarea></div>
+                <button type="submit" class="btn-p w-100 justify-center"><i class="fas fa-upload"></i> Upload Record</button>
+            </form>
+        </div>
+    </div>
+</div>

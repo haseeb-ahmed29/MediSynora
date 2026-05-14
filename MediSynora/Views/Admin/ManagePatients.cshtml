@@ -1,0 +1,40 @@
+﻿@model IEnumerable<MediSynora.Models.Patient>
+@{
+    ViewData["Title"] = "Manage Patients";
+}
+<div class="glass overflow-hidden">
+    <div class="p-4 border-b" style="border-bottom:1px solid var(--border);"><h3 class="font-600">Manage Patients</h3></div>
+    <div class="overflow-x-auto">
+        <table style="width:100%;border-collapse:collapse;font-size:10pt;">
+            <thead>
+                <tr style="background:#0d2137;color:#fff;padding:8px 12px;font-size:9pt;text-transform:uppercase;letter-spacing:0.5px;font-weight:600;">
+                    <th style="text-align:left;padding:8px 12px;">Patient</th>
+                    <th style="text-align:left;padding:8px 12px;">Email</th>
+                    <th style="text-align:center;padding:8px 12px;">Age</th>
+                    <th style="text-align:left;padding:8px 12px;">Gender</th>
+                    <th style="text-align:left;padding:8px 12px;">Blood Group</th>
+                    <th style="text-align:left;padding:8px 12px;">Insurance</th>
+                    <th style="text-align:center;padding:8px 12px;">Visits</th>
+                    <th style="text-align:center;padding:8px 12px;">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach(var p in Model)
+                {
+                    <tr>
+                        <td style="padding:10px 12px;font-weight:600;">@p.FullName</td>
+                        <td style="padding:10px 12px;color:#94A3B8;font-size:11px;">@p.User?.Email</td>
+                        <td style="padding:10px 12px;text-align:center;">@p.Age</td>
+                        <td style="padding:10px 12px;text-align:center;">@p.Gender</td>
+                        <td style="padding:10px 12px;text-align:center;">@p.BloodGroup</td>
+                        <td style="padding:10px 12px;text-align:center;font-size:11px;">@(p.InsuranceProvider??"—")</td>
+                        <td style="padding:10px 12px;text-align:center;">@p.Appointments?.Count ?? 0</td>
+                        <td style="padding:10px 12px;text-align:center;">
+                            <span class="badge @(p.User?.LockoutEnd==null?"badge-green":"badge-red")">@(p.User?.LockoutEnd==null?"Active":"Inactive")</span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

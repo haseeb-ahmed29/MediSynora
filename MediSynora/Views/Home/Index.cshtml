@@ -1,0 +1,177 @@
+@using Microsoft.AspNetCore.Identity
+@using MediSynora.Models
+@inject SignInManager<ApplicationUser> SignInManager
+
+@{
+    ViewData["Title"] = "Home";
+    var doctors = new[]
+    {
+        new { Name = "Dr. Hamza Ahmed", Specialty = "Cardiology", City = "Lahore", Time = "Mon-Fri 09:00 AM - 02:00 PM", Fee = "PKR 2,500", Image = "/images/doctors/hamza-ahmed.jpg" },
+        new { Name = "Dr. Sara Malik", Specialty = "Radiology", City = "Karachi", Time = "Mon, Wed, Sat 11:00 AM - 04:00 PM", Fee = "PKR 2,200", Image = "/images/doctors/sara-malik.jpg" },
+        new { Name = "Dr. Bilal Raza", Specialty = "Orthopedics", City = "Islamabad", Time = "Tue-Thu 03:00 PM - 08:00 PM", Fee = "PKR 2,800", Image = "/images/doctors/bilal-raza.jpg" },
+        new { Name = "Dr. Mehreen Shah", Specialty = "Dermatology", City = "Faisalabad", Time = "Daily 10:00 AM - 01:00 PM", Fee = "PKR 1,800", Image = "/images/doctors/mehreen-shah.jpg" }
+    };
+}
+
+<div class="landing-shell">
+    <nav class="landing-nav">
+        <a class="sidebar-brand" asp-controller="Home" asp-action="Index">
+            <span class="brand-mark">
+                <img src="/images/logo.png" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+                <span class="material-symbols-rounded">ecg_heart</span>
+            </span>
+            <span>MediSynora</span>
+        </a>
+        <div class="landing-links">
+            <a asp-controller="Home" asp-action="About">About</a>
+            <a asp-controller="Home" asp-action="Services">Services</a>
+            <a href="#features">Features</a>
+            <a asp-controller="Home" asp-action="Doctors">Doctors</a>
+            <a asp-controller="Home" asp-action="Contact">Contact</a>
+            <a href="#records">X-Ray Records</a>
+            <a asp-controller="Account" asp-action="Login">Sign In</a>
+            <button type="button" class="theme-toggle" aria-label="Toggle color theme"><span class="material-symbols-rounded">dark_mode</span></button>
+        </div>
+        <a asp-controller="Account" asp-action="Register" class="btn-p"><span class="material-symbols-rounded">person_add</span>Get Started</a>
+    </nav>
+
+    <section class="landing-hero">
+        <div class="hero-copy">
+            <span class="eyebrow"><span></span> Pakistan's digital healthcare portal</span>
+            <h1>Healthcare That Comes to You</h1>
+            <p>Book video, audio call, or chat consultations with verified Pakistani doctors. Manage records, X-rays, invoices, and prescriptions from one smooth portal.</p>
+            <div class="hero-actions">
+                <a asp-controller="Account" asp-action="Register" class="btn-p"><span class="material-symbols-rounded">videocam</span>Book Consultation</a>
+                <a href="#doctors" class="btn-s"><span class="material-symbols-rounded">schedule</span>View Availability</a>
+            </div>
+        </div>
+        <div class="hero-media">
+            <img src="/images/hero-healthcare.jpg" alt="Online healthcare consultation" onerror="this.parentElement.classList.add('missing-image'); this.remove();">
+            <div class="hero-media-fallback">
+                <span class="material-symbols-rounded">health_and_safety</span>
+                <strong>Add hero-healthcare.jpg</strong>
+                <small>Place your image in wwwroot/images</small>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-row">
+        <div class="glass"><strong>250+</strong><span>Verified Doctors</span></div>
+        <div class="glass"><strong>10K+</strong><span>Consultations</span></div>
+        <div class="glass"><strong>24/7</strong><span>Portal Access</span></div>
+        <div class="glass"><strong>PKR</strong><span>Local Billing</span></div>
+    </section>
+
+    <section id="features" class="content-section">
+        <div class="section-heading">
+            <h2>Material Portal Features</h2>
+            <p>Everything patients, doctors, and admins need in separate responsive panels.</p>
+        </div>
+        <div class="feature-grid">
+            <article class="feature-card glass">
+                <img src="/images/features/video-consultation.jpg" alt="Video consultation" onerror="this.classList.add('is-missing');">
+                <span class="material-symbols-rounded">video_call</span>
+                <h3>Video & Audio Calls</h3>
+                <p>Patients can choose video call, audio call, or chat while booking appointments.</p>
+            </article>
+            <article class="feature-card glass">
+                <img src="/images/features/xray-records.jpg" alt="X-ray records" onerror="this.classList.add('is-missing');">
+                <span class="material-symbols-rounded">radiology</span>
+                <h3>X-Ray & Lab Records</h3>
+                <p>Add X-ray, lab report, prescription, and other medical images from the records panel.</p>
+            </article>
+            <article class="feature-card glass">
+                <img src="/images/features/chatbot.jpg" alt="AI chatbot" onerror="this.classList.add('is-missing');">
+                <span class="material-symbols-rounded">smart_toy</span>
+                <h3>Portal Chatbot</h3>
+                <p>A floating assistant helps users find doctors, records, appointments, and billing.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="doctors" class="content-section">
+        <div class="section-heading">
+            <h2>Doctor Availability</h2>
+            <p>Pakistan city based doctors with clear fee and available time cards.</p>
+        </div>
+        <div class="doctor-availability-grid">
+            @foreach (var doctor in doctors)
+            {
+                <article class="doctor-card glass">
+                    <img src="@doctor.Image" alt="@doctor.Name" onerror="this.classList.add('is-missing');">
+                    <div>
+                        <h3>@doctor.Name</h3>
+                        <p>@doctor.Specialty</p>
+                        <span><span class="material-symbols-rounded">location_on</span>@doctor.City</span>
+                        <span><span class="material-symbols-rounded">schedule</span>@doctor.Time</span>
+                    </div>
+                    <footer>
+                        <strong>@doctor.Fee</strong>
+                        <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-sm">Book</a>
+                    </footer>
+                </article>
+            }
+        </div>
+    </section>
+
+    <section id="records" class="content-section records-section">
+        <div>
+            <h2>X-Ray & Health Images</h2>
+            <p>Drop your real X-ray, lab, or portal images into `wwwroot/images/records` and the portal can display them from patient health records.</p>
+        </div>
+        <div class="record-preview glass">
+            <img src="/images/records/xray-sample.jpg" alt="X-ray sample" onerror="this.classList.add('is-missing');">
+            <div>
+                <span class="material-symbols-rounded">radiology</span>
+                <strong>X-Ray Placeholder</strong>
+                <small>Use this slot for chest X-ray, CT scan, MRI, or lab report preview.</small>
+            </div>
+        </div>
+    </section>
+
+    <section class="sitemap-cta">
+        <div>
+            <span class="material-symbols-rounded">account_tree</span>
+            <div>
+                <h2>Application Sitemap</h2>
+                <p>Open the full portal structure for Admin, Doctor, Patient, and Account panels.</p>
+            </div>
+        </div>
+        <a asp-controller="Sitemap" asp-action="Index" class="btn-s"><span class="material-symbols-rounded">open_in_new</span>View Sitemap</a>
+    </section>
+
+    <footer class="site-footer">
+        <div>
+            <a class="sidebar-brand" asp-controller="Home" asp-action="Index">
+                <span class="brand-mark"><span class="material-symbols-rounded">ecg_heart</span></span>
+                <span>MediSynora</span>
+            </a>
+            <p>Material inspired healthcare portal for Pakistan with patient, doctor, admin, records, billing, and consultation panels.</p>
+        </div>
+        <div>
+            <h3>Demo Accounts</h3>
+            <p>Admin: admin@medisynora.com / admin123</p>
+            <p>Doctor: doctor@medisynora.com / doctor123</p>
+            <p>Patient: patient@medisynora.com / patient123</p>
+        </div>
+        <div>
+            <h3>Panels</h3>
+            <p>Admin Dashboard</p>
+            <p>Doctor Dashboard</p>
+            <p>Patient Dashboard</p>
+            <p>Account Login/Register</p>
+        </div>
+    </footer>
+
+    <div class="portal-chatbot">
+        <button type="button" class="chatbot-toggle" data-chatbot-toggle>
+            <span class="material-symbols-rounded">smart_toy</span>
+        </button>
+        <div class="chatbot-panel">
+            <header><strong>MediSynora Assistant</strong><small>Portal help</small></header>
+            <p>Assalam o Alaikum. I can help you find doctors, book calls, upload X-rays, or check invoices.</p>
+            <button type="button">Find available doctor</button>
+            <button type="button">Upload health record</button>
+        </div>
+    </div>
+</div>

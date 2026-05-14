@@ -1,0 +1,68 @@
+﻿@model MediSynora.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - MediSynora</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200&display=swap" rel="stylesheet">
+    <link href="/css/site.css" rel="stylesheet">
+    <style>
+        body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+        .reg-card{padding:36px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;}
+        .btn-p{width:100%;}
+        #doctorFields,#patientFields{display:none;}
+    </style>
+</head>
+<body>
+    <div class="reg-card">
+        <div class="text-center mb-4">
+            <div style="width:48px;height:48px;border-radius:14px;background:var(--em);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;"><i class="fas fa-heartbeat text-white text-xl"></i></div>
+            <h3 style="font-weight:700;font-size:1.4rem;">Create Account</h3>
+            <p style="font-size:13px;color:var(--text2);">Join MediSynora today</p>
+        </div>
+        @if (!ViewData.ModelState.IsValid && ViewData.ModelState.ErrorCount > 0)
+        {
+            <div class="alert alert-danger py-2" style="font-size:13px;background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3);color:#FCA5A5;">@Html.ValidationSummary(false)</div>
+        }
+        <form asp-action="Register" asp-controller="Account" method="post">
+            <div class="mb-3"><label class="form-label">Full Name</label><input type="text" name="FullName" class="form-control" placeholder="Enter your full name" required></div>
+            <div class="mb-3"><label class="form-label">Email Address</label><input type="email" name="Email" class="form-control" placeholder="you@example.com" required></div>
+            <div class="mb-3"><label class="form-label">Password</label><input type="password" name="Password" class="form-control" placeholder="Min 6 characters" required></div>
+            <div class="mb-3"><label class="form-label">Confirm Password</label><input type="password" name="ConfirmPassword" class="form-control" placeholder="Re-enter password" required></div>
+            <div class="mb-3"><label class="form-label">Register As</label><select name="Role" class="form-select" id="roleSelect" onchange="toggleFields()"><option value="Patient">Patient</option><option value="Doctor">Doctor</option></select></div>
+            <div id="doctorFields" style="display:none;" class="mb-3">
+                <div class="row g-2 mb-2"><div class="col-6"><label class="form-label">Specialty</label><input type="text" name="Specialty" class="form-control" placeholder="e.g., Cardiology"></div><div class="col-6"><label class="form-label">Experience (yrs)</label><input type="number" name="ExperienceYears" class="form-control" placeholder="e.g., 10"></div></div>
+                <div class="row g-2 mb-2"><div class="col-6"><label class="form-label">Fee (PKR)</label><input type="number" name="ConsultationFee" class="form-control" placeholder="e.g., 2500"></div><div class="col-6"><label class="form-label">Location</label><input type="text" name="Location" class="form-control" placeholder="e.g., Lahore"></div></div>
+                <div class="mb-2"><label class="form-label">Bio</label><textarea name="Bio" class="form-control" rows="2" placeholder="Brief about yourself"></textarea></div>
+            </div>
+            <div id="patientFields" style="display:none;" class="mb-3">
+                <div class="row g-2 mb-2"><div class="col-4"><label class="form-label">Age</label><input type="number" name="Age" class="form-control" placeholder="e.g., 30"></div><div class="col-4"><label class="form-label">Gender</label><select name="Gender" class="form-select"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div><div class="col-4"><label class="form-label">Blood Group</label><select name="BloodGroup" class="form-select"><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div></div>
+                <div class="mb-2"><label class="form-label">Insurance Provider (Optional)</label><input type="text" name="InsuranceProvider" class="form-control" placeholder="e.g., Jubilee Health"></div>
+            </div>
+            <button type="submit" class="btn-p"><i class="fas fa-user-plus"></i> Create Account</button>
+        </form>
+        <div class="text-center mt-3" style="font-size:13px;color:var(--text2);">
+            Already have an account? <a asp-action="Login" asp-controller="Account" style="color:var(--em);text-decoration:none;font-weight:600;">Sign In</a>
+        </div>
+        <div class="mt-4 p-3 rounded-3" style="background:var(--surface-container-high);font-size:11px;color:var(--text2);">
+            <div style="font-weight:600;color:var(--text);margin-bottom:6px;"><i class="fas fa-info-circle" style="color:var(--cyan);"></i> Demo Credentials:</div>
+            <div class="row g-2">
+                <div class="col-4"><span style="color:var(--em);">Patient</span><br>patient@medisynora.com<br>patient123</div>
+                <div class="col-4"><span style="color:var(--cyan);">Doctor</span><br>doctor@medisynora.com<br>doctor123</div>
+                <div class="col-4"><span style="color:var(--amb);">Admin</span><br>admin@medisynora.com<br>admin123</div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function toggleFields(){var r=document.getElementById('roleSelect').value;document.getElementById('doctorFields').style.display=r==='Doctor'?'block':'none';document.getElementById('patientFields').style.display=r==='Patient'?'block':'none';}
+        toggleFields();
+    </script>
+    <script src="/js/site.js"></script>
+</body>
+</html>

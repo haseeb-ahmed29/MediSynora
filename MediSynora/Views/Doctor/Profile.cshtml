@@ -1,0 +1,50 @@
+@model MediSynora.Models.Doctor
+@{
+    ViewData["Title"] = "Doctor Profile";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="glass p-4">
+            <h4 class="mb-3">Profile</h4>
+            <form asp-action="Profile" method="post" enctype="multipart/form-data">
+                <div class="mb-3"><label class="form-label">Profile Image</label><input type="file" name="profileImage" class="form-control" accept=".jpg,.jpeg,.png,.webp"></div>
+                <div class="mb-3"><label class="form-label">Specialization</label><input name="specialty" class="form-control" value="@Model.Specialty"></div>
+                <div class="mb-3"><label class="form-label">Experience Years</label><input name="experienceYears" type="number" class="form-control" value="@Model.ExperienceYears"></div>
+                <div class="mb-3"><label class="form-label">Fees PKR</label><input name="consultationFee" type="number" class="form-control" value="@Model.ConsultationFee"></div>
+                <div class="mb-3"><label class="form-label">Languages</label><input name="languages" class="form-control" value="@Model.Languages"></div>
+                <div class="mb-3"><label class="form-label">Bio</label><textarea name="bio" class="form-control" rows="4">@Model.Bio</textarea></div>
+                <button class="btn-p w-100" type="submit">Save Profile</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="glass p-4 mb-4">
+            <h4 class="mb-3">Available Days & Timing</h4>
+            <form asp-action="AddAvailability" method="post" class="row g-2">
+                <div class="col-md-4"><select name="dayOfWeek" class="form-select"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
+                <div class="col-md-3"><input name="startTime" class="form-control" placeholder="09:00 AM"></div>
+                <div class="col-md-3"><input name="endTime" class="form-control" placeholder="02:00 PM"></div>
+                <div class="col-md-2"><button class="btn-p w-100" type="submit">Add</button></div>
+            </form>
+        </div>
+        <div class="glass p-4">
+            @foreach (var slot in Model.Availabilities.OrderBy(a => a.DayOfWeek))
+            {
+                <div class="availability-row">
+                    <span>@slot.DayOfWeek</span>
+                    <strong>@slot.StartTime - @slot.EndTime</strong>
+                    <form asp-action="DeleteAvailability" method="post">
+                        <input type="hidden" name="id" value="@slot.Id">
+                        <button class="btn btn-sm btn-outline-light" type="submit">Remove</button>
+                    </form>
+                </div>
+            }
+        </div>
+    </div>
+</div>

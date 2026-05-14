@@ -1,0 +1,31 @@
+﻿@model IEnumerable<MediSynora.Models.Prescription>
+@{
+    ViewData["Title"] = "Prescriptions";
+}
+<div class="space-y-5">
+    @foreach (var p in Model)
+    {
+        <div class="glass p-5">
+            <div class="d-flex items-start justify-between mb-4">
+                <div>
+                    <h5 class="font-700 text-lg">@p.Diagnosis</h5>
+                    <div class="text-sm text-slate-400 mt-1"><i class="fas fa-user-md mr-1"></i>@p.Doctor.FullName &middot; <i class="fas fa-calendar mr-1"></i>@p.CreatedAt.ToString("dd MMM yyyy")</div>
+                </div>
+                <button class="btn btn-sm" style="background:transparent;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 14px;font-size:12px;cursor:pointer;" onclick="alert('Downloading prescription...','info')"><i class="fas fa-download"></i> PDF</button>
+            </div>
+            <div style="overflow-x:auto;">
+                <table class="w-full text-sm">
+                    <thead><tr style="border-bottom:1px solid var(--border);"><th style="text-align:left;padding:8px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);">Medicine</th><th style="text-align:left;padding:8px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);">Dosage</th><th style="text-align:left;padding:8px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);">Duration</th></tr></thead>
+                    <tbody>@foreach(var m in p.Medicines){
+                        <tr style="border-bottom:1px solid rgba(51,65,85,.3);"><td style="padding:10px 12px;font-weight:500;">@m.MedicineName</td><td style="padding:10px 12px;color:var(--text2);">@m.Dosage</td><td style="padding:10px 12px;color:var(--text2);">@m.Duration</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (p.FollowUpDate != null)
+        {
+            <div class="mt-4 flex items-center gap-2 text-sm text-cyan-400"><i class="fas fa-calendar-check"></i> Follow-up: @p.FollowUpDate?.ToString("dd MMM yyyy")</div>
+        }
+    </div>
+}
+</div>

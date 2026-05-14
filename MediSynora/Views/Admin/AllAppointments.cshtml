@@ -1,0 +1,46 @@
+﻿@model IEnumerable<MediSynora.Models.Appointment>
+@{
+    ViewData["Title"] = "All Appointments";
+}
+<div class="glass overflow-hidden">
+    <div class="p-3 border-b" style="border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content-between;">
+        <div class="d-flex gap-2">
+            <a asp-action="AllAppointments" asp-route-status="Pending" class="btn btn-sm @(ViewBag.CurrentFilter==MediSynora.Models.Enums.AppointmentStatus.Pending?"btn-success":"btn-outline-secondary")" style="font-size:12px;border-radius:8px;">Pending</a>
+            <a asp-action="AllAppointments" asp-route-status="Approved" class="btn btn-sm @(ViewBag.CurrentFilter==MediSynora.Models.Enums.AppointmentStatus.Approved?"btn-success":"btn-outline-secondary")" style="font-size:12px;border-radius:8px;">Approved</a>
+            <a asp-action="AllAppointments" asp-route-status="Upcoming" class="btn btn-sm @(ViewBag.CurrentFilter==MediSynora.Models.Enums.AppointmentStatus.Upcoming?"btn-success":"btn-outline-secondary")" style="font-size:12px;border-radius:8px;">Upcoming</a>
+            <a asp-action="AllAppointments" asp-route-status="Completed" class="btn btn-sm @(ViewBag.CurrentFilter==MediSynora.Models.Enums.AppointmentStatus.Completed?"btn-success":"btn-outline-secondary")" style="font-size:12px;border-radius:8px;">Completed</a>
+            <a asp-action="AllAppointments" asp-route-status="Cancelled" class="btn btn-sm @(ViewBag.CurrentFilter==MediSynora.Models.Enums.AppointmentStatus.Cancelled?"btn-success":"btn-outline-secondary")" style="font-size:12px;border-radius:8px;">Cancelled</a>
+        </div>
+    </div>
+    <div class="p-3">
+        @foreach (var a in Model)
+        {
+            <div class="d-flex items-center gap-4 p-3 rounded-xl mb-2" style="background:rgba(17,24,39,.3);">
+                <div style="width:44px;height:44px;border-radius:50%;background:var(--em);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:13px;">@(a.Patient?.FullName?.Split(' ')?.Select(w=>w[0])?.Aggregate("",(s,c)=>s+c) ?? "P")</div>
+                <div class="flex-1">
+                    <div class="font-600 text-sm">@a.Patient?.FullName</div>
+                    <div class="text-xs text-slate-400">@a.Doctor?.FullName &middot; @a.ConsultationType</div>
+                </div>
+                <div class="text-sm text-slate-400">@a.AppointmentDate.ToString("dd MMM yyyy")</div>
+                <span class="badge @(a.Status==MediSynora.Models.Enums.AppointmentStatus.Upcoming?"badge-green":a.Status==MediSynora.Models.Enums.AppointmentStatus.Completed?"badge-cyan":"badge-red")">@a.Status</span>
+                @if (a.Status == MediSynora.Models.Enums.AppointmentStatus.Pending)
+                {
+                    <form asp-action="ApproveAppointment" method="post" class="d-flex gap-2 align-items-center">
+                        <input type="hidden" name="id" value="@a.Id">
+                        <select name="doctorId" class="form-select form-select-sm" style="width:180px;">
+                            @foreach (var d in (IEnumerable<MediSynora.Models.Doctor>)ViewBag.Doctors)
+                            {
+                                <option value="@d.Id" selected="@(d.Id == a.DoctorId)">@d.FullName</option>
+                            }
+                        </select>
+                        <button type="submit" class="btn btn-primary btn-sm">Approve</button>
+                    </form>
+                    <form asp-action="RejectAppointment" method="post">
+                        <input type="hidden" name="id" value="@a.Id">
+                        <button type="submit" class="btn btn-outline-light btn-sm">Reject</button>
+                    </form>
+                }
+            </div>
+        }
+    </div>
+</div>

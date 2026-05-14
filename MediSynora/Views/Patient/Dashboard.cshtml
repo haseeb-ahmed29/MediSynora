@@ -1,0 +1,88 @@
+﻿@model MediSynora.ViewModels.PatientDashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success py-2" style="font-size:13px;background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.3);color:#34D399;"><i class="fas fa-check-circle me-1"></i> @TempData["Success"]</div>
+}
+@if (TempData["Info"] != null)
+{
+    <div class="alert alert-info py-2" style="font-size:13px;background:rgba(6,182,212,.1);border-color:rgba(6,182,212,.3);color:#67E8F9;"><i class="fas fa-info-circle me-1"></i> @TempData["Info"]</div>
+  }
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3"><div class="glass p-4 hl"><div style="width:40px;height:40px;border-radius:10px;background:rgba(16,185,129,.1);display:flex;align-items:center;justify-content:center;"><i class="fas fa-calendar-check" style="color:var(--em);"></i></div><div style="font-size:1.8rem;font-weight:800;font-family:Outfit;">@Model.UpcomingAppointmentsCount</div><div style="font-size:12px;color:var(--text2);">Upcoming Appointments</div></div></div>
+    <div class="col-6 col-lg-3"><div class="glass p-4 hl"><div style="width:40px;height:40px;border-radius:10px;background:rgba(6,182,212,.1);display:flex;align-items:center;justify-content:center;"><i class="fas fa-folder-open" style="color:var(--cyan);"></i></div><div style="font-size:1.8rem;font-weight:800;font-family:Outfit;">@Model.TotalRecordsCount</div><div style="font-size:12px;color:var(--text2);">Health Records</div></div></div>
+    <div class="col-6 col-lg-3"><div class="glass p-4 hl"><div style="width:40px;height:40px;border-radius:10px;background:rgba(245,158,11,.1);display:flex;align-items:center;justify-content:center;"><i class="fas fa-prescription" style="color:var(--amb);"></i></div><div style="font-size:1.8rem;font-weight:800;font-family:Outfit;">@Model.PrescriptionsCount</div><div style="font-size:12px;color:var(--text2);">Prescriptions</div></div></div>
+    <div class="col-6 col-lg-3"><div class="glass p-4 hl"><div style="width:40px;height:40px;border-radius:10px;background:rgba(239,68,68,.1);display:flex;align-items:center;justify-content:center;"><i class="fas fa-file-invoice" style="color:var(--red);"></i></div><div style="font-size:1.8rem;font-weight:800;font-family:Outfit;">@Model.PendingInvoicesCount</div><div style="font-size:12px;color:var(--text2);">Pending Invoices</div></div></div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-8">
+        <div class="glass p-4">
+            <div class="d-flex align-items-center justify-content-between mb-3"><h5 style="font-weight:700;">Upcoming Consultations</h5><a asp-action="MyAppointments" style="color:var(--em);font-size:13px;text-decoration:none;">View All</a></div>
+            @if (!Model.UpcomingAppointments.Any())
+            {
+                <p style="color:var(--muted);font-size:14px;">No upcoming appointments.</p>
+            }
+            @foreach (var a in Model.UpcomingAppointments)
+            {
+                <div class="d-flex align-items-center gap-3 p-3 rounded-xl mb-2" style="background:rgba(17,24,39,.5);">
+                    <div style="width:44px;height:44px;border-radius:50%;background:var(--em);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:14px;">@(a.Doctor.FullName.Split(' ').Select(w => w[0]).Aggregate("", (s, c) => s + c))</div>
+                    <div class="flex-grow-1"><div style="font-weight:600;font-size:14px;">@a.Doctor.FullName</div><div style="font-size:12px;color:var(--text2);">@a.Doctor.Specialty &middot; @a.ConsultationType</div></div>
+                    <div class="text-end"><div style="font-size:14px;font-weight:600;">@a.AppointmentDate.ToString("dd MMM yyyy")</div><div style="font-size:12px;color:var(--text2);">@a.TimeSlot</div></div>
+                    <div class="d-flex gap-2">
+                        <a asp-action="VideoConsultation" asp-route-appointmentId="@a.Id" class="btn btn-primary btn-sm" style="padding:6px 12px;font-size:12px;"><i class="fas fa-video"></i></a>
+                        <form asp-action="CancelAppointment" asp-route-id="@a.Id" method="post" onsubmit="return confirm('Cancel this appointment?');"><button type="submit" class="btn btn-sm" style="background:transparent;border:1px solid var(--border);color:var(--text2);border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;"><i class="fas fa-times"></i></button></form>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="glass p-4">
+            <h5 style="font-weight:700;margin-bottom:16px;">Health Score</h5>
+            <div class="text-center mb-3">
+                <div style="position:relative;width:120px;height:120px;margin:0 auto;">
+                    <svg width="120" height="120" style="transform:rotate(-90deg);"><circle cx="60" cy="60" r="50" fill="none" stroke="#1E293B" stroke-width="8" /><circle cx="60" cy="60" r="50" fill="none" stroke="#10B981" stroke-width="8" stroke-dasharray="@(2 * Math.PI * 50 * 0.82) @(2 * Math.PI * 50 * 0.18)" stroke-linecap="round" /></svg>
+                    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;"><span style="font-size:1.8rem;font-weight:800;font-family:Outfit;color:var(--em);">82</span><span style="font-size:11px;color:var(--text2);">/ 100</span></div>
+                </div>
+            </div>
+            <div style="font-size:13px;">
+                <div class="mb-2"><div class="d-flex justify-content-between mb-1"><span style="color:var(--text2);">Cardiac</span><span style="color:var(--em);">Good</span></div><div style="height:5px;background:var(--bg);border-radius:3px;"><div style="height:100%;width:85%;background:var(--em);border-radius:3px;"></div></div></div>
+                <div class="mb-2"><div class="d-flex justify-content-between mb-1"><span style="color:var(--text2);">Blood Work</span><span style="color:var(--cyan);">Normal</span></div><div style="height:5px;background:var(--bg);border-radius:3px;"><div style="height:100%;width:90%;background:var(--cyan);border-radius:3px;"></div></div></div>
+                <div><div class="d-flex justify-content-between mb-1"><span style="color:var(--text2);">Neurological</span><span style="color:var(--amb);">Moderate</span></div><div style="height:5px;background:var(--bg);border-radius:3px;"><div style="height:100%;width:65%;background:var(--amb);border-radius:3px;"></div></div></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="glass p-4">
+            <div class="d-flex align-items-center justify-content-between mb-3"><h5 style="font-weight:700;">Recent Records</h5><a asp-action="HealthRecords" style="color:var(--em);font-size:13px;text-decoration:none;">View All</a></div>
+            @foreach (var r in Model.RecentRecords)
+            {
+                <div class="d-flex align-items-center gap-3 p-2 rounded-2" style="cursor:pointer;">
+                    <div style="width:38px;height:38px;border-radius:8px;background:rgba(17,24,39,.8);display:flex;align-items:center;justify-content:center;"><i class="fas fa-file-medical" style="color:var(--cyan);"></i></div>
+                    <div class="flex-grow-1"><div style="font-size:13px;font-weight:500;">@r.FileName</div><div style="font-size:11px;color:var(--muted);">@r.FileType &middot; @r.FileSize</div></div>
+                    <div style="font-size:11px;color:var(--muted);">@r.UploadedAt.ToString("dd MMM")</div>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="glass p-4">
+            <div class="d-flex align-items-center justify-content-between mb-3"><h5 style="font-weight:700;">Notifications</h5><a asp-action="Notifications" style="color:var(--em);font-size:13px;text-decoration:none;">View All</a></div>
+            @foreach (var n in Model.RecentNotifications)
+            {
+                <div class="d-flex align-items-start gap-3 p-2 rounded-2 @(n.IsRead ? "" : "border-start border-2")" style="@(n.IsRead ? "" : "border-color:var(--em)!important;")">
+                    <div style="width:32px;height:32px;border-radius:8px;background:rgba(17,24,39,.8);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-bell" style="color:var(--em);font-size:12px;"></i></div>
+                    <div class="flex-grow-1"><div style="font-size:13px;font-weight:500;">@n.Title</div><div style="font-size:11px;color:var(--muted);">@n.Message</div></div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

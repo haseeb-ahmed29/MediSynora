@@ -1,0 +1,53 @@
+﻿@model MediSynora.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Sign In";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - MediSynora</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200&display=swap" rel="stylesheet">
+    <link href="/css/site.css" rel="stylesheet">
+    <style>
+        body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+        .login-card{padding:36px;width:100%;max-width:440px;}
+        .btn-p{width:100%;}
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="text-center mb-4">
+            <div style="width:48px;height:48px;border-radius:14px;background:var(--em);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;"><i class="fas fa-heartbeat text-white text-xl"></i></div>
+            <h3 style="font-weight:700;font-size:1.4rem;">Welcome Back</h3>
+            <p style="font-size:13px;color:var(--text2);">Sign in to your MediSynora account</p>
+        </div>
+        @if (!ViewData.ModelState.IsValid && ViewData.ModelState.ErrorCount > 0)
+        {
+            <div class="alert alert-danger py-2" style="font-size:13px;background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3);color:#FCA5A5;">
+                @Html.ValidationSummary(false)
+            </div>
+        }
+        <form asp-action="Login" asp-controller="Account" method="post">
+            <div class="mb-3"><label class="form-label">Email Address</label><input type="email" name="Email" class="form-control" placeholder="you@example.com" required></div>
+            <div class="mb-4"><label class="form-label">Password</label><input type="password" name="Password" class="form-control" placeholder="Enter password" required></div>
+            <button type="submit" class="btn-p mb-3"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+        </form>
+        <div class="text-center" style="font-size:13px;color:var(--text2);">
+            Don't have an account? <a asp-action="Register" asp-controller="Account" style="color:var(--em);text-decoration:none;font-weight:600;">Create one</a>
+        </div>
+        <div class="mt-4 p-3 rounded-3" style="background:rgba(30,41,59,.5);font-size:11px;color:var(--text2);">
+            <div style="font-weight:600;color:var(--text);margin-bottom:6px;"><i class="fas fa-info-circle" style="color:var(--cyan);"></i> Demo Credentials:</div>
+            <div class="row g-1">
+                <div class="col-4"><span style="color:var(--em);">Patient</span><br>patient@medisynora.com<br>patient123</div>
+                <div class="col-4"><span style="color:var(--cyan);">Doctor</span><br>doctor@medisynora.com<br>doctor123</div>
+                <div class="col-4"><span style="color:var(--amb);">Admin</span><br>admin@medisynora.com<br>admin123</div>
+            </div>
+        </div>
+    </div>
+    <script src="/js/site.js"></script>
+</body>
+</html>

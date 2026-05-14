@@ -1,0 +1,31 @@
+﻿@model IEnumerable<MediSynora.Models.HealthRecord>
+@{
+    ViewData["Title"] = "Health Records";
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success py-2" style="font-size:13px;background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.3);color:#34D399;"><i class="fas fa-check-circle me-1"></i>@TempData["Success"]</div>
+}
+
+<div class="glass p-4 mb-4">
+    <div class="d-flex flex-column flex-md-row align-items-start md:justify-content-between gap-4">
+        <div><h3 class="font-600">My Health Records</h3><p class="text-sm text-slate-400">@Model.Count() files uploaded</p></div>
+        <a asp-action="UploadRecord" class="btn btn-primary btn-sm"><i class="fas fa-cloud-upload-alt"></i> Upload Record</a>
+    </div>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+    @foreach (var r in Model)
+    {
+        <div class="file-card glass-sm" style="border:1px solid var(--border);border-radius:12px;padding:16px;transition:all .2s;cursor:pointer;">
+            <div class="d-flex items-start gap-3">
+                <div style="width:42px;height:42px;border-radius:8px;background:rgba(17,24,39,.8);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-file-medical" style="color:var(--cyan);"></i></div>
+                <div class="flex-1 min-w-0"><div style="font-size:13px;font-weight:500;">@r.FileName</div><div style="font-size:11px;color:var(--muted);">@r.FileType &middot; @r.FileSize</div><div style="font-size:11px;color:var(--muted);"><i class="fas fa-calendar mr-1"></i>@r.UploadedAt.ToString("dd MMM yyyy")</div></div>
+            </div>
+            <div class="flex gap-2 mt-3 pt-3" style="border-top:1px solid rgba(51,65,85,.3);">
+                <button class="btn btn-sm flex-1 justify-content-center" style="background:transparent;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px;font-size:12px;cursor:pointer;" onclick="alert('Opening @r.FileName...','info')"><i class="fas fa-eye"></i> View</button>
+                <button class="btn btn-sm flex-1 justify-content-center" style="background:transparent;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px;font-size:12px;cursor:pointer;" onclick="alert('Downloading @r.FileName...','info')"><i class="fas fa-download"></i> Download</button>
+                <button class="btn btn-sm justify-content-center" style="background:transparent;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;" onclick="alert('Share link copied!','info')"><i class="fas fa-share-alt"></i></button>
+            </div>
+        </div>
+    }
+</div>

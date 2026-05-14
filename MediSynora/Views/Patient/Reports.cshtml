@@ -1,0 +1,50 @@
+@model IEnumerable<MediSynora.Models.MedicalReport>
+@{
+    ViewData["Title"] = "Reports";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Info"] != null)
+{
+    <div class="alert alert-info">@TempData["Info"]</div>
+}
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="glass p-4">
+            <h4 class="mb-3">Upload Report / X-Ray</h4>
+            <form asp-action="UploadReport" method="post" enctype="multipart/form-data">
+                <div class="mb-3"><label class="form-label">Title</label><input name="title" class="form-control" placeholder="Chest X-Ray, Prescription, Medicine image"></div>
+                <div class="mb-3"><label class="form-label">Type</label><select name="reportType" class="form-select"><option>X-Ray</option><option>Prescription</option><option>Medicine Image</option><option>Lab Report</option><option>PDF</option></select></div>
+                <div class="mb-3"><label class="form-label">Notes</label><textarea name="notes" class="form-control" rows="3"></textarea></div>
+                <div class="mb-3"><label class="form-label">File</label><input type="file" name="file" class="form-control" accept=".jpg,.jpeg,.png,.webp,.pdf" required></div>
+                <button class="btn-p w-100" type="submit"><span class="material-symbols-rounded">cloud_upload</span>Upload</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="report-grid">
+            @foreach (var report in Model)
+            {
+                <article class="glass p-3 report-card">
+                    <div class="report-preview-frame">
+                        @if (report.ContentType == "application/pdf")
+                        {
+                            <iframe src="@report.FilePath"></iframe>
+                        }
+                        else
+                        {
+                            <img src="@report.FilePath" alt="@report.Title">
+                        }
+                    </div>
+                    <h5>@report.Title</h5>
+                    <p>@report.ReportType · @report.FileSize · @report.UploadedAt.ToString("dd MMM yyyy")</p>
+                    <a href="@report.FilePath" target="_blank" class="btn-s btn-sm">Open / Zoom</a>
+                </article>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["Title"] = "Video Consultation";
+}
+@{
+    var appointment = ViewBag.Appointment;
+}
+<div class="max-w-4xl mx-auto">
+    <div class="video-container mb-5" style="height:400px;background:#000;border-radius:16px;overflow:hidden;position:relative;">
+        <img src="https://picsum.photos/seed/consultation/1280/720.jpg" class="w-full h-full object-cover" style="opacity:.4;">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;">
+            <div style="width:80px;height:80px;border-radius:50%;background:rgba(16,185,129,.2);display:flex;align-items:center;justify-content:center;" id="videoBtn" onclick="toggleVideoCall()"><i class="fas fa-video text-emerald-400 text-2xl"></i></div>
+            <div class="text-lg font-600" id="videoStatus">Ready to Join</div>
+            <div class="text-sm text-slate-400" id="videoSubtext">Click to start consultation</div>
+        </div>
+        <div class="absolute bottom-4 right-4 w-36 h-24 rounded-xl overflow-hidden border-2 border-slate-600 bg-slate-800 display:flex;align-items:center;justify-content:center;" id="selfView" style="display:none;">
+            <img src="https://picsum.photos/seed/selfview/320/240.jpg" class="w-full h-full object-cover" alt=""><div class="absolute bottom-1 left-1 text-xs bg-black/60 px-2 py-0.5 rounded">You</div>
+        </div>
+    </div>
+    <div class="glass p-5">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+                <img src="https://picsum.photos/seed/doc@(appointment?.DoctorId ?? 1)/100/100.jpg" class="w-10 h-10 rounded-full object-cover" alt="">
+                <div><div class="font-600">@(appointment?.Doctor?.FullName ?? "Doctor")</div><div class="text-xs text-slate-400">@(appointment?.Doctor?.Specialty ?? "") &middot; Upcoming: @(appointment?.AppointmentDate.ToString("dd MMM yyyy")) at @(appointment?.TimeSlot)</div></div>
+            </div>
+            <span class="badge" style="background:rgba(16,185,129,.15);color:#34D3D9;">Upcoming</span>
+        </div>
+        <div class="flex items-center gap-3 mb-4 text-sm text-slate-400"><i class="fas fa-notes-medical"></i> @(appointment?.Reason ?? "")</div>
+        <div id="callControls" style="display:none;">
+            <button onclick="toggleMic()" class="btn btn-sm" id="micBtn"><i class="fas fa-microphone"></i> Mute</button>
+            <button onclick="showToast('Audio call mode is ready','info')" class="btn btn-sm"><i class="fas fa-phone"></i> Audio Call</button>
+            <button onclick="toggleCam()" class="btn btn-sm" id="camBtn"><i class="fas fa-video"></i> Camera Off</button>
+            <button onclick="alert('Screen sharing started','info')" class="btn btn-sm"><i class="fas fa-desktop"></i> Share Screen</button>
+            <button onclick="endCall()" class="btn btn-sm" style="background:var(--red);border:none;color:#fff;border-radius:8px;margin-left:auto;"><i class="fas fa-phone-slash"></i> End Call</button>
+        </div>
+    </div>
+</div>
+
+<style>
+.video-container{position:relative;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;}
+.btn-sm{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;font-size:12px;border-radius:8px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text);transition:all .15s;}
+.btn-sm:hover{border-color:var(--em);color:var(--em);}
+</style>
+
+<script>
+let videoActive=false, micOn=true, camOn=true;
+function toggleVideoCall(){videoActive=!videoActive;document.getElementById('videoBtn').innerHTML=videoActive?'<i class="fas fa-phone-slash text-rose-400 text-2xl"></i>':'<i class="fas fa-video text-emerald-400 text-2xl"></i>';document.getElementById('videoStatus').textContent=videoActive?'Connected':'Ready to Join';document.getElementById('videoSubtext').textContent=videoActive?'Consultation in progress':'Click to start consultation';document.getElementById('selfView').style.display=videoActive?'block':'none';document.getElementById('callControls').style.display=videoActive?'flex':'none';if(videoActive)showToast('Connected to consultation','success');}
+function toggleMic(){micOn=!micOn;document.getElementById('micBtn').innerHTML='<i class="fas fa-microphone'+(micOn?'':'-slash')+'"></i> '+(micOn?'Unmute':'Mute');}
+function toggleCam(){camOn=!camOn;document.getElementById('camBtn').innerHTML='<i class="fas fa-'+(camOn?'video':'video-slash')+'"></i> Camera '+(camOn?'Off':'On');}
+function endCall(){videoActive=false;toggleVideoCall();showToast('Call ended','info');}
+function showToast(msg,type){var t=document.createElement('div');t.className='toast toast-'+type;t.innerHTML='<i class="fas fa-'+(type==='success'?'check-circle':'info-circle')+'"></i><span>'+msg+'</span>';document.body.appendChild(t);setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(100%)';t.style.transition='all .3s';setTimeout(()=>t.remove(),300);},3500);}
+</script>

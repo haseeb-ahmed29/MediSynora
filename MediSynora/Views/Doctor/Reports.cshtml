@@ -1,0 +1,31 @@
+@model IEnumerable<MediSynora.Models.MedicalReport>
+@{
+    ViewData["Title"] = "Patient Reports";
+    var appointment = ViewBag.Appointment;
+}
+
+<div class="glass p-4 mb-4">
+    <h4>Reports for @(appointment?.Patient?.FullName ?? "Patient")</h4>
+    <p class="text-slate-400">Open any file to zoom images, X-rays, medicine photos, prescriptions, or PDFs.</p>
+</div>
+
+<div class="report-grid">
+    @foreach (var report in Model)
+    {
+        <article class="glass p-3 report-card">
+            <div class="report-preview-frame">
+                @if (report.ContentType == "application/pdf")
+                {
+                    <iframe src="@report.FilePath"></iframe>
+                }
+                else
+                {
+                    <img src="@report.FilePath" alt="@report.Title">
+                }
+            </div>
+            <h5>@report.Title</h5>
+            <p>@report.ReportType · @report.FileSize</p>
+            <a href="@report.FilePath" target="_blank" class="btn-s btn-sm">Open / Zoom</a>
+        </article>
+    }
+</div>

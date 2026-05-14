@@ -1,0 +1,27 @@
+﻿@model IEnumerable<MediSynora.Models.Notification>
+@{
+    ViewData["Title"] = "Notifications";
+}
+<div class="space-y-3">
+    @if(!Model.Any())
+    {
+        <div class="glass p-5 text-center"><p style="color:var(--muted);">No notifications yet.</p></div>
+    }
+    @foreach (var n in Model)
+    {
+        <div class="glass p-4 flex items-start gap-4 hover:border-emerald-500/30 transition">
+            <div style="width:40px;height:40px;border-radius:10px;background:rgba(17,24,39,.8);display:flex;align-items:center;flex-shrink:0;"><i class="fas fa-bell" style="color:var(--em);font-size:14px;"></i></div>
+            <div class="flex-1">
+                <div class="font-600 text-sm">@n.Title</div>
+                <div class="text-sm text-slate-400 mt-1">@n.Message</div>
+            </div>
+            <div class="text-right flex-shrink-0">
+                <div class="text-xs text-slate-500">@n.CreatedAt.ToString("dd MMM yyyy")</div>
+                @if(!n.IsRead)
+                {
+                    <div style="width:8px;height:8px;border-radius:50%;background:var(--em);margin-left:auto;margin-top:6px;"></div>
+                }
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,66 @@
+﻿@{
+    ViewData["Title"] = "Create Prescription";
+}
+@{
+    var appointment = ViewBag.Appointment;
+}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="glass p-4">
+            <h4 style="font-weight:700;margin-bottom:20px;"><i class="fas fa-prescription me-2" style="color:var(--em);"></i>Create Prescription</h4>
+            <div class="d-flex items-center gap-3 p-3 rounded-3 mb-4" style="background:rgba(17,24,39,.5);">
+                @{
+                    var initials = "P";
+                    var patientName = appointment?.Patient?.FullName as string;
+                    if (!string.IsNullOrWhiteSpace(patientName))
+                    {
+                        var names = patientName.Split(' ');
+                        var charList = new List<char>();
+                        foreach (var n in names)
+                        {
+                            if (!string.IsNullOrWhiteSpace(n))
+                            {
+                                charList.Add(n[0]);
+                            }
+                        }
+                        initials = new string(charList.ToArray());
+                    }
+                }
+                <div style="width:48px;height:48px;border-radius:50%;background:var(--em);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;">@initials</div>
+                <div><div class="font-600;">@(appointment?.Patient?.FullName)</div><div class="text-sm text-slate-400">Reason: @(appointment?.Reason)</div></div>
+            </div>
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger py-2" style="font-size:13px;background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3);color:#FCA5A5;">@Html.ValidationSummary(false)</div>
+            }
+            <form asp-action="CreatePrescription" asp-controller="Doctor" method="post">
+                <input type="hidden" name="appointmentId" value="@(appointment?.Id ?? 0)">
+                <div class="mb-3"><label class="form-label">Diagnosis</label><input type="text" name="diagnosis" class="form-control" placeholder="Enter diagnosis" required></div>
+                <div class="mb-4"><label class="form-label">Notes (Optional)</label><textarea name="notes" class="form-control" rows="2" placeholder="Additional notes..."></textarea></div>
+                <div class="mb-3"><label class="form-label">Follow-Up Date (Optional)</label><input type="date" name="followUpDate" class="form-control"></div>
+                <div class="mb-3">
+                    <label class="form-label">Medicines</label>
+                    <div id="medicineRows">
+                        <div class="row g-2 mb-2">
+                            <div><input type="text" name="medicineNames" placeholder="Medicine name" class="form-control"></div>
+                            <div><input type="text" name="dosages" placeholder="Dosage" class="form-control"></div>
+                            <div><input type="text" name="durations" placeholder="Duration" class="form-control"></div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="addMedicineRow()" class="btn btn-secondary btn-sm w-100 justify-center"><i class="fa-plus me-1"></i> Add Another Medicine</button>
+                </div>
+                <button type="submit" class="btn-p w-100 justify-center"><i class="fas fa-prescription me-1"></i> Save Prescription</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function addMedicineRow() {
+        var c = document.getElementById('medicineRows');
+        var r = document.createElement('div');
+        r.className = 'row g-2 mb-2';
+        r.innerHTML = '<div><input type="text" name="medicineNames" placeholder="Medicine name" class="form-control"></div><div><input type="text" name="dosages" placeholder="Dosage" class="form-control"></div><div><input type="text" name="durations" placeholder="Duration" class="form-control"></div></div>';
+        c.appendChild(r);
+    }
+</script>

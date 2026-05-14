@@ -1,0 +1,59 @@
+﻿@model IEnumerable<MediSynora.Models.ChatMessage>
+@{
+    ViewData["Title"] = "Chat";
+}
+@{
+    var appointment = ViewBag.Appointment;
+}
+<div class="glass overflow-hidden" style="height:calc(100vh - 180px);display:flex;flex-direction:column;">
+    <div class="p-4 border-b" style="border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;">
+        <img src="https://picsum.photos/seed/doc@(appointment?.DoctorId ?? 1)/80/80.jpg" class="rounded-circle" style="width:40px;height:40px;object-fit:cover;" alt="">
+        <div><div class="font-600 text-sm">@(appointment?.Doctor?.FullName ?? "Doctor")</div><div class="text-xs text-emerald-400 flex items-center gap-1"><div style="width:8px;height:8px;border-radius:50%;background:var(--em);"></div>Online</div></div>
+    </div>
+    <div class="flex-1 overflow-y-auto p-4 space-y-4" id="chatMessages">
+        @foreach (var m in Model)
+        {
+            <div class="flex @(m.SenderId == appointment?.Doctor?.UserId ? "justify-start" : "justify-end")">
+                <div class="chat-bubble @(m.SenderId == appointment?.Doctor?.UserId ? "chat-received" : "chat-sent")">
+                    <div>@m.Message</div>
+                    <div class="text-xs mt-1 @(m.SenderId == appointment?.Doctor?.UserId ? "text-slate-500" : "text-emerald-200")">@m.SentAt.ToString("hh:mm tt")</div>
+                </div>
+            </div>
+        }
+    </div>
+    <div class="p-4 border-t" style="border-top:1px solid var(--border);display:flex;align-items:center;gap:12px;">
+        <button class="btn btn-sm" style="background:transparent;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px;font-size:12px;cursor:pointer;"><i class="fas fa-paperclip"></i></button>
+        <input type="text" class="input flex-1" id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendChat()" style="background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 14px;font-size:13px;">
+        <button onclick="sendChat()" class="btn btn-sm" style="background:var(--em);border:none;color:#fff;border-radius:8px;padding:8px 14px;font-size:12px;cursor:pointer;"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<style>
+.chat-bubble{max-width:75%;padding:12px 16px;border-radius:16px;font-size:14px;line-height:1.5;}
+.chat-sent{background:#059669;color:#fff;border-bottom-right-radius:4px;margin-left:auto;}
+.chat-received{background:var(--card);color:var(--text);border-bottom-left-radius:4px;}
+</style>
+
+<script>
+function sendChat(){
+    var input = document.getElementById('chatInput');
+    var text = input.value.trim();
+    if(!text) return;
+    var container = document.getElementById('chatMessages');
+    var now = new Date();
+    var time = now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+    container.innerHTML += '<div class="flex justify-end"><div class="chat-bubble chat-sent"><div>'+text+'</div><div class="text-xs mt-1 text-emerald-200">'+time+'</div></div></div>';
+    input.value = '';
+    container.scrollTop = container.scrollHeight;
+    setTimeout(()=>{
+        container.innerHTML += '<div class="flex justify-start"><div class="chat-bubble chat-received"><div class="typing-dots mb-2"><span></span> <span></span> <span></span></div></div></div>';
+        container.scrollTop = container.scrollHeight;
+        setTimeout(()=>{
+            container.lastElementChild.remove();
+            var replies = ['Thank you for sharing that. Let me review your case.','I understand your concern. Based on what you have described, I recommend we schedule a follow-up.','Please continue taking your current medication.','That\'s a good question. Let me explain in detail during our next consultation.'];
+            container.innerHTML += '<div class="flex justify-start"><div class="chat-bubble chat-received"><div>'+replies[Math.floor(Math.random()*replies.length)]+'</div><div class="text-xs mt-1 text-slate-500">'+time+'</div></div></div>';
+            container.scrollTop = container.scrollHeight;
+        },1500);
+    },500);
+}
+</script>
